@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Budget Buddy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Budget Buddy</h1>
+    <p>Simple budgeting — no login required.</p>
+  </header>
+
+  <main>
+    <!-- Month Selector -->
+    <section class="card">
+      <h2>Month</h2>
+      <div class="row">
+        <label for="monthPicker">Select month</label>
+        <input type="month" id="monthPicker"/>
+        <button id="resetDataBtn" class="danger">Reset all data</button>
+      </div>
+    </section>
+
+    <!-- Budgets -->
+    <section class="card">
+      <h2>Budgets</h2>
+      <div class="grid-2">
+        <div>
+          <label for="overallBudget">Overall Monthly Budget ($)</label>
+          <input id="overallBudget" type="number" min="0" step="0.01" placeholder="e.g., 2000"/>
+        </div>
+        <div class="row end">
+          <button id="saveBudgetsBtn">Save Budgets</button>
+        </div>
+      </div>
+
+      <h3>Category Budgets</h3>
+      <div id="categoryList"></div>
+      <div class="row gap">
+        <input id="newCategoryName" type="text" placeholder="Add category (e.g., Groceries)"/>
+        <input id="newCategoryBudget" type="number" min="0" step="0.01" placeholder="Budget"/>
+        <button id="addCategoryBtn">Add Category</button>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="card">
+      <h2>Summary (this month)</h2>
+      <div class="summary">
+        <div class="summary-item">
+          <span>Income</span>
+          <strong id="sumIncome">$0.00</strong>
+        </div>
+        <div class="summary-item">
+          <span>Expense</span>
+          <strong id="sumExpense">$0.00</strong>
+        </div>
+        <div class="summary-item">
+          <span>Net</span>
+          <strong id="sumNet">$0.00</strong>
+        </div>
+        <div class="summary-item">
+          <span>Budget Remaining</span>
+          <strong id="sumRemaining">$0.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Transaction -->
+    <section class="card">
+      <h2>Add Transaction</h2>
+      <div class="grid-4">
+        <div>
+          <label for="txType">Type</label>
+          <select id="txType">
+            <option value="income">Income</option>
+            <option value="expense" selected>Expense</option>
+          </select>
+        </div>
+        <div>
+          <label for="txCategory">Category</label>
+          <input id="txCategory" type="text" placeholder="e.g., Rent"/>
+        </div>
+        <div>
+          <label for="txAmount">Amount ($)</label>
+          <input id="txAmount" type="number" min="0" step="0.01" placeholder="0.00"/>
+        </div>
+        <div>
+          <label for="txDate">Date</label>
+          <input id="txDate" type="date"/>
+        </div>
+      </div>
+      <div class="row gap">
+        <input id="txNote" type="text" placeholder="Note (optional)"/>
+        <button id="addTxBtn">Add</button>
+      </div>
+    </section>
+
+    <!-- Category Spend vs Budget -->
+    <section class="card">
+      <h2>Category Spend (this month)</h2>
+      <div id="categorySpend"></div>
+    </section>
+
+    <!-- Transactions -->
+    <section class="card">
+      <h2>Transactions (this month)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Note</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Budget Buddy</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
