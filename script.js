@@ -23,7 +23,8 @@ let overallBudget = load(K.OVERALL, 0);
 // DOM refs
 const els = {
   year: document.getElementById("year"),
-  monthPicker: document.getElementById("monthPicker"),
+  monthSelect: document.getElementById("monthSelect"),
+  monthYear: document.getElementById("monthYear"),
   resetDataBtn: document.getElementById("resetDataBtn"),
 
   overallBudget: document.getElementById("overallBudget"),
@@ -53,7 +54,11 @@ function init() {
   els.year.textContent = new Date().getFullYear();
   // default month = current month
   const now = new Date();
-  els.monthPicker.value = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+  const yyyy = now.getUTCFullYear();
+  const mm = String(now.getUTCMonth() + 1).padStart(2, "0");
+  // initialize new controls
+  if (els.monthSelect) els.monthSelect.value = mm;
+  if (els.monthYear) els.monthYear.value = String(yyyy);
   els.txDate.valueAsDate = new Date();
 
   els.overallBudget.value = overallBudget || "";
@@ -67,7 +72,10 @@ function attachEvents() {
   els.addCategoryBtn.addEventListener("click", onAddCategory);
   els.resetDataBtn.addEventListener("click", onResetAll);
   els.addTxBtn.addEventListener("click", onAddTx);
-  els.monthPicker.addEventListener("change", renderAll);
+  // When month controls change, rerender
+  if (els.monthSelect) els.monthSelect.addEventListener("change", () => { syncHiddenPicker(); renderAll(); });
+  if (els.monthYear) els.monthYear.addEventListener("input", () => { syncHiddenPicker(); renderAll(); });
+  if (els.monthPicker) els.monthPicker.addEventListener("change", renderAll);
 }
 
 function onResetAll() {
